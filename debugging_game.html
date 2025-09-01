@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Debugging Game - IT & Design</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .editor {
+      width: 100%;
+      height: 180px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+    .controls {
+      margin-top: 10px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+    }
+    .status {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+    .info {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔧 Debugging Game / لعبة إصلاح الأخطاء</h1>
+
+  <p><b>Buggy Text (with IT & Design terms) / النص مع الأخطاء:</b></p>
+
+  <textarea id="editor" class="editor">The devloper uploded the layot to the serve, but the clinet cant acces it becose the firewal bloked the databace. He used Potophop and Illstrator to creat a responcive logo.</textarea>
+
+  <div class="controls">
+    <button onclick="runCode()">▶ Run Code / تشغيل الكود</button>
+  </div>
+
+  <div class="info">
+    <div>⏰ Remaining Time / الوقت المتبقي: <span id="timer">120</span>s</div>
+    <div>🏆 Score / النتيجة: <span id="score">100</span></div>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <script>
+    let timeLeft = 120;
+    let score = 100;
+    let timer = setInterval(function() {
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        document.getElementById("status").innerHTML = "⏰ Time's up / انتهى الوقت";
+      } else {
+        timeLeft -= 1;
+        document.getElementById("timer").textContent = timeLeft;
+      }
+    }, 1000);
+
+    const correctText = "The developer uploaded the layout to the server, but the client can't access it because the firewall blocked the database. He used Photoshop and Illustrator to create a responsive logo.";
+
+    function runCode() {
+      const userText = document.getElementById("editor").value.trim();
+      if (userText === correctText) {
+        clearInterval(timer);
+        let bonus = timeLeft;
+        score += bonus;
+        document.getElementById("score").textContent = score;
+        document.getElementById("status").innerHTML = "✅ Compiled Successfully / تمت الترجمة بنجاح";
+      } else {
+        score -= 10;
+        document.getElementById("score").textContent = score;
+        document.getElementById("status").innerHTML = "❌ Errors found, fix to continue / هناك أخطاء، صححها لإكمال الكود";
+      }
+    }
+  </script>
+</body>
+</html>
